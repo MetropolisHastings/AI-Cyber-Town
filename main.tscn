@@ -1,0 +1,175 @@
+[gd_scene format=3 uid="uid://chfc5hx3eys4"]
+
+[ext_resource type="Script" uid="uid://2uu4obl2kk2m" path="res://main.gd" id="1_ig7tw"]
+[ext_resource type="Script" uid="uid://4jvhjnt8ugq6" path="res://player.gd" id="2_0xm2m"]
+[ext_resource type="Script" uid="uid://cmrwp8g0ra76h" path="res://api_client.gd" id="3_h2yge"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_htemk"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_14cdr"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_htemk"]
+
+[node name="Node2D" type="Node2D" unique_id=1928796956]
+script = ExtResource("1_ig7tw")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1554674528]
+visible = false
+offset_left = -2024.0
+offset_top = -1170.0
+offset_right = 2187.0
+offset_bottom = 1456.0
+color = Color(0.7784455, 0.7784455, 0.7784455, 1)
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=1051784759]
+position = Vector2(400, 298)
+script = ExtResource("2_0xm2m")
+
+[node name="ColorRect" type="ColorRect" parent="Player" unique_id=1441645145]
+offset_right = 32.0
+offset_bottom = 32.0
+color = Color(0.2669361, 0.6892435, 0.7257426, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=1518408040]
+shape = SubResource("RectangleShape2D_htemk")
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=1221700140]
+
+[node name="NPC_Zhang" type="CharacterBody2D" parent="." unique_id=2066545359]
+position = Vector2(250, 250)
+
+[node name="ColorRect" type="ColorRect" parent="NPC_Zhang" unique_id=1853039253]
+offset_right = 32.0
+offset_bottom = 32.0
+color = Color(0.7910412, 0.31606567, 0.2662701, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NPC_Zhang" unique_id=989736517]
+shape = SubResource("RectangleShape2D_14cdr")
+
+[node name="ZhangArea" type="Area2D" parent="NPC_Zhang" unique_id=1294416622]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NPC_Zhang/ZhangArea" unique_id=1106544211]
+shape = SubResource("CircleShape2D_htemk")
+
+[node name="ZhangName" type="Label" parent="NPC_Zhang" unique_id=923655808]
+offset_top = -40.0
+offset_right = 40.0
+offset_bottom = -17.0
+text = "张三"
+
+[node name="ZhangDialogue" type="Label" parent="NPC_Zhang" unique_id=490685426]
+offset_top = -60.0
+offset_right = 40.0
+offset_bottom = -37.0
+
+[node name="NPC_Li" type="CharacterBody2D" parent="." unique_id=1315672088]
+position = Vector2(550, 250)
+
+[node name="ColorRect" type="ColorRect" parent="NPC_Li" unique_id=259357916]
+offset_right = 32.0
+offset_bottom = 32.0
+color = Color(0.3107786, 0.5607674, 0.32603818, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NPC_Li" unique_id=1995606960]
+shape = SubResource("RectangleShape2D_14cdr")
+
+[node name="LiArea" type="Area2D" parent="NPC_Li" unique_id=423223218]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NPC_Li/LiArea" unique_id=677182938]
+shape = SubResource("CircleShape2D_htemk")
+
+[node name="LiName" type="Label" parent="NPC_Li" unique_id=747354758]
+offset_top = -40.0
+offset_right = 40.0
+offset_bottom = -17.0
+text = "李四"
+
+[node name="LiDialogue" type="Label" parent="NPC_Li" unique_id=1070023801]
+offset_top = -60.0
+offset_right = 40.0
+offset_bottom = -37.0
+
+[node name="NPC_Wang" type="CharacterBody2D" parent="." unique_id=1503130272]
+position = Vector2(400, 450)
+
+[node name="ColorRect" type="ColorRect" parent="NPC_Wang" unique_id=616605587]
+offset_right = 32.0
+offset_bottom = 32.0
+color = Color(0.57334626, 0.48773527, 0.1216765, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NPC_Wang" unique_id=1791862136]
+shape = SubResource("RectangleShape2D_14cdr")
+
+[node name="WangArea" type="Area2D" parent="NPC_Wang" unique_id=1031299337]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NPC_Wang/WangArea" unique_id=1257054967]
+shape = SubResource("CircleShape2D_htemk")
+
+[node name="WangName" type="Label" parent="NPC_Wang" unique_id=978679510]
+offset_top = -40.0
+offset_right = 40.0
+offset_bottom = -17.0
+text = "王五"
+
+[node name="WangDialogue" type="Label" parent="NPC_Wang" unique_id=1473521809]
+offset_top = -60.0
+offset_right = 40.0
+offset_bottom = -37.0
+
+[node name="DialogueUI" type="CanvasLayer" parent="." unique_id=599976488]
+
+[node name="Panel" type="Panel" parent="DialogueUI" unique_id=407972639]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="NPCName" type="Label" parent="DialogueUI/Panel" unique_id=1757549300]
+layout_mode = 0
+offset_left = 400.0
+offset_top = 10.0
+offset_right = 440.0
+offset_bottom = 33.0
+text = "NPC名字"
+horizontal_alignment = 1
+
+[node name="NPCTitle" type="Label" parent="DialogueUI/Panel" unique_id=2050848334]
+layout_mode = 0
+offset_left = 400.0
+offset_top = 35.0
+offset_right = 440.0
+offset_bottom = 58.0
+text = "职位"
+horizontal_alignment = 1
+
+[node name="DialogueText" type="RichTextLabel" parent="DialogueUI/Panel" unique_id=1438442693]
+layout_mode = 0
+offset_left = 50.0
+offset_top = 60.0
+offset_right = 650.0
+offset_bottom = 210.0
+
+[node name="PlayerInput" type="LineEdit" parent="DialogueUI/Panel" unique_id=1983700854]
+layout_mode = 0
+offset_left = 50.0
+offset_top = 230.0
+offset_right = 450.0
+offset_bottom = 261.0
+placeholder_text = "输入你想说的话..."
+
+[node name="SendButton" type="Button" parent="DialogueUI/Panel" unique_id=227506161]
+layout_mode = 0
+offset_left = 470.0
+offset_top = 230.0
+offset_right = 550.0
+offset_bottom = 260.0
+text = "发送"
+
+[node name="CloseButton" type="Button" parent="DialogueUI/Panel" unique_id=1302999416]
+layout_mode = 0
+offset_left = 570.0
+offset_top = 230.0
+offset_right = 650.0
+offset_bottom = 260.0
+text = "关闭"
+
+[node name="APIClient" type="Node" parent="." unique_id=1453626721]
+script = ExtResource("3_h2yge")
